@@ -1,12 +1,16 @@
 try: 
     import requests
     import pandas as pd
+    from dotenv import load_dotenv
+    import os
 except ImportError:
     print("Please install necessary packages")
 
 ## Config
+load_dotenv()
+
 N_YEARS = 3
-USER_AGENT = "George Oiti oitigeorge2@gmail.com"
+USER_AGENT = os.getenv( "USER_AGENT")
 WORKING_FOLDER = "/filings"
 
 headers = {"User-Agent": USER_AGENT}
